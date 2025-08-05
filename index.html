@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projeto de Realidade Virtual - Ambientes 360</title>
+    <meta name="description" content="Navegue por ambientes 360 de um projeto de design de interiores.">
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui-container">
+        <div class="room-group">
+            <span>Cozinha:</span>
+            <button onclick="changeScene('img-cozinha1')">Sala de Jantar</button>
+            <button onclick="changeScene('img-cozinha2')">Bancada</button>
+        </div>
+        <div class="room-group">
+            <span>Banheiro:</span>
+            <button onclick="changeScene('img-banheiro')">Ver Banheiro</button>
+        </div>
+        <div class="room-group">
+            <span>Escritório:</span>
+            <button onclick="changeScene('img-escritorio1')">Vista 1</button>
+            <button onclick="changeScene('img-escritorio2')">Vista 2</button>
+        </div>
+    </div>
+
+    <a-scene>
+        <a-assets>
+            <img id="img-banheiro" src="./adriel-360/banheiro.jpg" crossorigin="anonymous">
+            <img id="img-cozinha1" src="./adriel-360/cozinha1.jpg" crossorigin="anonymous">
+            <img id="img-cozinha2" src="./adriel-360/cozinha1.png" crossorigin="anonymous">
+            <img id="img-escritorio1" src="./adriel-360/escritorio1 (1).jpg" crossorigin="anonymous">
+            <img id="img-escritorio2" src="./adriel-360/escritorio1 (2).jpg" crossorigin="anonymous">
+        </a-assets>
+
+        <a-sky id="sky" src="#img-cozinha1" rotation="0 -90 0"></a-sky>
+        
+        <a-camera></a-camera>
+    </a-scene>
+
+    <script>
+        function changeScene(imageId) {
+            const sky = document.querySelector('#sky');
+            sky.setAttribute('src', '#' + imageId);
+        }
+    </script>
+
+</body>
+</html>

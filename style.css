@@ -1,0 +1,67 @@
+/* style.css */
+body {
+    /* Remove margens padrão do navegador */
+    margin: 0;
+    /* Esconde as barras de rolagem */
+    overflow: hidden;
+}
+
+/* Garante que a cena A-Frame ocupe 100% da altura e largura da janela */
+.a-scene {
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ====== ESTILOS DA INTERFACE (UI) ====== */
+
+/* Container principal para os botões */
+#ui-container {
+    position: fixed; /* Posição fixa sobre a cena VR */
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Centraliza horizontalmente */
+    z-index: 10; /* Garante que fique na frente de tudo */
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo semi-transparente */
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex; /* Organiza os grupos de botões em linha */
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha em telas menores */
+    justify-content: center;
+    gap: 20px; /* Espaçamento entre os grupos de cômodos */
+    font-family: Arial, sans-serif;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Grupo de botões para cada cômodo */
+.room-group {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaçamento entre o título e os botões */
+}
+
+.room-group span {
+    font-weight: bold;
+    white-space: nowrap; /* Impede que o nome do cômodo quebre a linha */
+}
+
+/* Estilo dos botões */
+#ui-container button {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #333;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#ui-container button:hover {
+    background-color: #e9e9e9;
+}
+
+#ui-container button:active {
+    background-color: #dcdcdc;
+    transform: scale(0.98);
+}
